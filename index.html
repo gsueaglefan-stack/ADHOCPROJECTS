@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>¡Órale! - South Texas Tex-Mex Character</title>
+<style>
+  :root {
+    --sky-1: #ffd27a;
+    --sky-2: #ff8a5b;
+    --sky-3: #c2476a;
+    --sand: #e9c98a;
+    --cactus: #4f8a4a;
+    --skin: #c98a5a;
+    --skin-shade: #a96e44;
+    --hat: #6b3a1a;
+    --hat-band: #b91d1d;
+    --shirt: #f4f1e8;
+    --shirt-stripe: #2a8fbf;
+    --pants: #3a3f57;
+    --boot: #5a2e10;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+    background: linear-gradient(180deg, var(--sky-1) 0%, var(--sky-2) 45%, var(--sky-3) 100%);
+    overflow: hidden;
+    color: #2a1810;
+  }
+
+  .scene {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .sun {
+    position: absolute;
+    top: 8%;
+    right: 12%;
+    width: 140px;
+    height: 140px;
+    background: radial-gradient(circle, #fff7b0 0%, #ffd86b 60%, #ff9a3c 100%);
+    border-radius: 50%;
+    box-shadow: 0 0 80px 20px rgba(255, 200, 80, 0.55);
+    animation: sun-pulse 4s ease-in-out infinite;
+  }
+  @keyframes sun-pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+  }
+
+  .ground {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 28%;
+    background: linear-gradient(180deg, #d6a35c 0%, var(--sand) 60%, #b9874a 100%);
+    box-shadow: inset 0 8px 24px rgba(0,0,0,0.15);
+  }
+
+  .cactus {
+    position: absolute;
+    bottom: 18%;
+    width: 60px;
+    height: 140px;
+    background: var(--cactus);
+    border-radius: 30px;
+  }
+  .cactus::before, .cactus::after {
+    content: "";
+    position: absolute;
+    background: var(--cactus);
+    border-radius: 20px;
+  }
+  .cactus::before {
+    width: 22px; height: 60px;
+    left: -22px; top: 30px;
+    border-radius: 20px 0 0 20px;
+    box-shadow: -1px 0 0 rgba(0,0,0,0.12) inset;
+  }
+  .cactus::after {
+    width: 22px; height: 50px;
+    right: -22px; top: 50px;
+    border-radius: 0 20px 20px 0;
+  }
+  .cactus.left { left: 6%; transform: scale(0.85); }
+  .cactus.right { right: 8%; transform: scale(1.1); }
+
+  .tumbleweed {
+    position: absolute;
+    bottom: 20%;
+    left: -120px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 30% 30%, transparent 18%, #8a6a3a 19%, transparent 22%),
+      radial-gradient(circle at 70% 60%, transparent 12%, #6e5028 13%, transparent 18%),
+      radial-gradient(circle at 50% 50%, #b08a55 0%, #7a5a30 70%, #5a4020 100%);
+    animation: roll 10s linear infinite;
+    opacity: 0.85;
+  }
+  @keyframes roll {
+    0%   { transform: translateX(0) rotate(0deg); }
+    100% { transform: translateX(calc(100vw + 240px)) rotate(1440deg); }
+  }
+
+  .character {
+    position: relative;
+    width: 240px;
+    height: 380px;
+    margin-bottom: 8%;
+    animation: bob 2.4s ease-in-out infinite;
+    z-index: 5;
+  }
+  @keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-6px); }
+  }
+
+  .shadow {
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 180px; height: 22px;
+    background: rgba(0,0,0,0.28);
+    border-radius: 50%;
+    filter: blur(6px);
+    animation: shadow-pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes shadow-pulse {
+    0%, 100% { transform: translateX(-50%) scale(1); opacity: 0.45; }
+    50%      { transform: translateX(-50%) scale(0.92); opacity: 0.32; }
+  }
+
+  /* Body parts */
+  .hat {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 220px; height: 70px;
+    z-index: 4;
+  }
+  .hat .brim {
+    position: absolute; bottom: 0; left: 0;
+    width: 220px; height: 22px;
+    background: var(--hat);
+    border-radius: 50%;
+    box-shadow: inset 0 -4px 0 rgba(0,0,0,0.25);
+  }
+  .hat .crown {
+    position: absolute; bottom: 14px; left: 50%;
+    transform: translateX(-50%);
+    width: 110px; height: 60px;
+    background: var(--hat);
+    border-radius: 40px 40px 18px 18px / 60px 60px 18px 18px;
+  }
+  .hat .crown::before {
+    content: "";
+    position: absolute; bottom: 0; left: 0;
+    width: 100%; height: 12px;
+    background: var(--hat-band);
+  }
+  .hat .crown::after {
+    content: "";
+    position: absolute; top: 8px; left: 50%;
+    transform: translateX(-50%);
+    width: 16px; height: 16px;
+    background: gold;
+    border-radius: 50%;
+    box-shadow: 0 0 6px rgba(255,215,0,0.7);
+  }
+
+  .head {
+    position: absolute;
+    top: 48px; left: 50%;
+    transform: translateX(-50%);
+    width: 110px; height: 120px;
+    background: var(--skin);
+    border-radius: 50% 50% 45% 45% / 55% 55% 45% 45%;
+    box-shadow: inset -8px -10px 0 rgba(0,0,0,0.08);
+    z-index: 3;
+  }
+  .eye {
+    position: absolute;
+    top: 48px;
+    width: 14px; height: 14px;
+    background: #fff;
+    border-radius: 50%;
+    overflow: hidden;
+  }
+  .eye::after {
+    content: "";
+    position: absolute;
+    top: 3px; left: 3px;
+    width: 8px; height: 8px;
+    background: #2a1810;
+    border-radius: 50%;
+    animation: blink 5s infinite;
+  }
+  .eye.left  { left: 26px; }
+  .eye.right { right: 26px; }
+  @keyframes blink {
+    0%, 92%, 100% { transform: scaleY(1); }
+    95%           { transform: scaleY(0.1); }
+  }
+
+  .mustache {
+    position: absolute;
+    top: 80px; left: 50%;
+    transform: translateX(-50%);
+    width: 70px; height: 18px;
+    background: #2a1810;
+    border-radius: 40% 40% 60% 60% / 30% 30% 100% 100%;
+    box-shadow: -10px 4px 0 -2px #2a1810, 10px 4px 0 -2px #2a1810;
+  }
+
+  .mouth {
+    position: absolute;
+    top: 100px; left: 50%;
+    transform: translateX(-50%);
+    width: 26px; height: 12px;
+    background: #4a1a14;
+    border-radius: 0 0 14px 14px;
+    animation: talk 0.45s ease-in-out infinite;
+    transform-origin: center top;
+  }
+  @keyframes talk {
+    0%, 100% { transform: translateX(-50%) scaleY(0.4); }
+    50%      { transform: translateX(-50%) scaleY(1); }
+  }
+
+  .body {
+    position: absolute;
+    top: 160px; left: 50%;
+    transform: translateX(-50%);
+    width: 150px; height: 130px;
+    background: var(--shirt);
+    border-radius: 30px 30px 16px 16px;
+    background-image:
+      repeating-linear-gradient(180deg, transparent 0 16px, rgba(42,143,191,0.18) 16px 18px);
+    box-shadow: inset 0 -8px 0 rgba(0,0,0,0.08);
+    z-index: 2;
+  }
+  .body::before {
+    content: "";
+    position: absolute;
+    top: 8px; left: 50%;
+    transform: translateX(-50%);
+    width: 20px; height: 24px;
+    background: linear-gradient(135deg, var(--shirt-stripe) 50%, var(--hat-band) 50%);
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  }
+
+  .arm {
+    position: absolute;
+    top: 170px;
+    width: 34px; height: 110px;
+    background: var(--shirt);
+    border-radius: 16px;
+    z-index: 1;
+  }
+  .arm.left {
+    left: 28px;
+    transform-origin: top center;
+    transform: rotate(12deg);
+  }
+  .arm.right {
+    right: 18px;
+    transform-origin: top center;
+    animation: wave 1.4s ease-in-out infinite;
+  }
+  @keyframes wave {
+    0%, 100% { transform: rotate(-110deg); }
+    50%      { transform: rotate(-150deg); }
+  }
+  .arm .hand {
+    position: absolute;
+    bottom: -16px; left: 50%;
+    transform: translateX(-50%);
+    width: 28px; height: 28px;
+    background: var(--skin);
+    border-radius: 50%;
+    box-shadow: inset -2px -2px 0 var(--skin-shade);
+  }
+
+  .legs {
+    position: absolute;
+    top: 280px; left: 50%;
+    transform: translateX(-50%);
+    width: 140px; height: 80px;
+    z-index: 1;
+  }
+  .leg {
+    position: absolute;
+    top: 0;
+    width: 50px; height: 70px;
+    background: var(--pants);
+    border-radius: 8px 8px 4px 4px;
+  }
+  .leg.left  { left: 8px;  }
+  .leg.right { right: 8px; }
+  .boot {
+    position: absolute;
+    bottom: -10px;
+    width: 64px; height: 22px;
+    background: var(--boot);
+    border-radius: 12px 18px 6px 6px;
+  }
+  .boot.left  { left: 0;  }
+  .boot.right { right: 0; transform: scaleX(-1); }
+
+  .belt {
+    position: absolute;
+    top: 268px; left: 50%;
+    transform: translateX(-50%);
+    width: 158px; height: 14px;
+    background: #1f1308;
+    z-index: 3;
+  }
+  .belt::after {
+    content: "";
+    position: absolute;
+    top: 2px; left: 50%;
+    transform: translateX(-50%);
+    width: 22px; height: 10px;
+    background: gold;
+    border-radius: 2px;
+  }
+
+  /* Speech bubble */
+  .bubble {
+    position: absolute;
+    top: 8%;
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: min(560px, 86vw);
+    background: #fffdf5;
+    color: #2a1810;
+    padding: 18px 24px;
+    border-radius: 22px;
+    border: 4px solid #2a1810;
+    font-size: clamp(18px, 2.4vw, 26px);
+    line-height: 1.35;
+    text-align: center;
+    box-shadow: 0 8px 0 rgba(0,0,0,0.18);
+    z-index: 10;
+    animation: pop 0.35s ease-out;
+  }
+  .bubble::after {
+    content: "";
+    position: absolute;
+    bottom: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 12px solid transparent;
+    border-top-color: #2a1810;
+  }
+  .bubble::before {
+    content: "";
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 8px solid transparent;
+    border-top-color: #fffdf5;
+    z-index: 1;
+  }
+  @keyframes pop {
+    0%   { transform: translateX(-50%) scale(0.6); opacity: 0; }
+    70%  { transform: translateX(-50%) scale(1.06); opacity: 1; }
+    100% { transform: translateX(-50%) scale(1); }
+  }
+
+  .controls {
+    position: absolute;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 20;
+  }
+  .controls button {
+    font-family: inherit;
+    font-size: 16px;
+    padding: 10px 18px;
+    border: 3px solid #2a1810;
+    background: #fffdf5;
+    color: #2a1810;
+    border-radius: 14px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #2a1810;
+    transition: transform 0.08s ease, box-shadow 0.08s ease;
+  }
+  .controls button:hover { background: #ffe9a8; }
+  .controls button:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #2a1810;
+  }
+
+  .title {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #2a1810;
+    background: rgba(255, 253, 245, 0.85);
+    padding: 8px 14px;
+    border-radius: 12px;
+    border: 2px solid #2a1810;
+    z-index: 20;
+  }
+</style>
+</head>
+<body>
+  <div class="scene" id="scene">
+    <div class="title">Pancho del Valle &mdash; South Texas, USA</div>
+
+    <div class="sun"></div>
+    <div class="ground"></div>
+    <div class="cactus left"></div>
+    <div class="cactus right"></div>
+    <div class="tumbleweed"></div>
+
+    <div class="bubble" id="bubble">¡Órale, ese! ¿Qué onda, carnal?</div>
+
+    <div class="character" id="character" title="Click to hear another phrase">
+      <div class="shadow"></div>
+
+      <div class="hat">
+        <div class="crown"></div>
+        <div class="brim"></div>
+      </div>
+
+      <div class="head">
+        <div class="eye left"></div>
+        <div class="eye right"></div>
+        <div class="mustache"></div>
+        <div class="mouth" id="mouth"></div>
+      </div>
+
+      <div class="arm left"><div class="hand"></div></div>
+      <div class="body"></div>
+      <div class="arm right"><div class="hand"></div></div>
+
+      <div class="belt"></div>
+      <div class="legs">
+        <div class="leg left"></div>
+        <div class="leg right"></div>
+        <div class="boot left"></div>
+        <div class="boot right"></div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="nextBtn">Otra, plis &raquo;</button>
+      <button id="speakBtn">Habla, compa</button>
+    </div>
+  </div>
+
+<script>
+  // South Texas / Tex-Mex Spanglish phrases (code-switching between English & Spanish)
+  const phrases = [
+    "¡Órale, ese! ¿Qué onda, carnal?",
+    "Híjole, está bien chido aquí en el Valle, fíjate.",
+    "Ándale pues, vámonos por unos taquitos de barbacoa, ¿o qué?",
+    "N'ombre, no manches &mdash; that's straight up chingón, güey.",
+    "Mira nomás, the weather is bien caliente today, ¡qué calorón!",
+    "Pos fíjate que I was at the pulga el sábado, andaba bien busy.",
+    "Cállate la boca &mdash; you ate the whole tray of conchas?! ¡Qué bárbaro!",
+    "Échale ganas, mijo, you got this. Tú puedes, no te rajes.",
+    "¿Mande? Hablame slowly, compa, I'm half asleep todavía.",
+    "Vamos al H-E-B real quick, necesito unas tortillas de harina.",
+    "Ay, qué padre &mdash; primo Beto's pickup is brand new, all chrome y todo.",
+    "Tengo un hambre que ni te cuento &mdash; let's hit Whataburger, ándale.",
+    "Está lloviendo cats and dogs allá afuera, mejor stay inside.",
+    "Wáchale, primo &mdash; that street is bien bumpy, te vas a stuck.",
+    "No seas codo, pay for the elote man, he's right there.",
+    "Sí se puede, carnal &mdash; we'll finish this fence pa' la noche.",
+    "Mi 'amá makes the best caldo de pollo en todo South Texas, te lo juro.",
+    "Bueno pues, nos vemos al rato. Cuídate mucho, compadre.",
+    "Pos ahí nos vidrios &mdash; I gotta run, the dompe closes a las cinco.",
+    "Hey vato, pasame la salsa &mdash; the green one, no la roja, esa pica feo."
+  ];
+
+  const bubble = document.getElementById('bubble');
+  const character = document.getElementById('character');
+  const nextBtn = document.getElementById('nextBtn');
+  const speakBtn = document.getElementById('speakBtn');
+
+  let idx = 0;
+  function showPhrase(i) {
+    bubble.style.animation = 'none';
+    // Force reflow so animation restarts
+    void bubble.offsetWidth;
+    bubble.style.animation = '';
+    bubble.innerHTML = phrases[i];
+  }
+
+  function nextPhrase() {
+    idx = (idx + 1) % phrases.length;
+    showPhrase(idx);
+  }
+
+  // Auto-cycle every 6 seconds
+  let timer = setInterval(nextPhrase, 6000);
+
+  function resetTimer() {
+    clearInterval(timer);
+    timer = setInterval(nextPhrase, 6000);
+  }
+
+  character.addEventListener('click', () => { nextPhrase(); resetTimer(); });
+  nextBtn.addEventListener('click',   () => { nextPhrase(); resetTimer(); });
+
+  // Optional: speak the phrase using the browser's speech synthesis (Spanish voice if available)
+  speakBtn.addEventListener('click', () => {
+    if (!('speechSynthesis' in window)) return;
+    const text = bubble.textContent;
+    const u = new SpeechSynthesisUtterance(text);
+    const voices = speechSynthesis.getVoices();
+    const esVoice = voices.find(v => /es[-_]MX|es[-_]US|es[-_]/i.test(v.lang));
+    if (esVoice) u.voice = esVoice;
+    u.rate = 0.95;
+    u.pitch = 1.0;
+    speechSynthesis.cancel();
+    speechSynthesis.speak(u);
+  });
+
+  // Pre-load voices in some browsers
+  if ('speechSynthesis' in window) {
+    speechSynthesis.onvoiceschanged = () => {};
+  }
+</script>
+</body>
+</html>
